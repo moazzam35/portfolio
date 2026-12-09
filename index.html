@@ -6,23 +6,38 @@
   <link width="16" height="16" rel="icon" type="image/png" href="/portfolio/icon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Moazzam | Portfolio</title>
-  <meta name="description" content="Moazzam's official portfolio — projects, skills, and work experience." />
+  <meta name="description" content="Full-stack developer in Pakistan. I build web apps with React, Next.js, Node, and MongoDB: dashboards, storefronts, and booking flows." />
   <link rel="canonical" href="https://moazzam35.github.io/portfolio/" />
   <meta name="keywords" content="Moazzam Pasha, Full Stack Developer, React, Next.js, Node.js, MongoDB, Portfolio, Web Developer" />
   <meta name="author" content="Moazzam Pasha" />
 
+  <!-- Two typefaces only: a bookish display face and a neutral text face. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Critical hero portrait: start the request while the JS bundle is still
+       parsing. The app preloads + decodes the same URL before revealing the
+       hero, so this only moves the start of the download earlier; it does not
+       add a second request. /portfolio/ is replaced by Vite at build time, so
+       this resolves correctly on GitHub Pages (/portfolio/) and Vercel (/). -->
+  <link rel="preload" as="image" href="/portfolio/hero_img.png" fetchpriority="high" />
+
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Moazzam | Portfolio" />
-  <meta property="og:description" content="Moazzam's official portfolio — projects, skills, and work experience." />
+  <meta property="og:description" content="Full-stack developer in Pakistan. I build web apps with React, Next.js, Node, and MongoDB: dashboards, storefronts, and booking flows." />
   <meta property="og:url" content="https://moazzam35.github.io/portfolio/" />
-  <meta property="og:image" content="https://moazzam35.github.io/portfolio/preview.png" />
+  <meta property="og:image" content="https://moazzam35.github.io/portfolio/hero_img.png" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Moazzam | Portfolio" />
-  <meta name="twitter:description" content="Moazzam's official portfolio — projects, skills, and work experience." />
-  <meta name="twitter:image" content="https://moazzam35.github.io/portfolio/preview.png" />
+  <meta name="twitter:description" content="Full-stack developer in Pakistan. I build web apps with React, Next.js, Node, and MongoDB: dashboards, storefronts, and booking flows." />
+  <meta name="twitter:image" content="https://moazzam35.github.io/portfolio/hero_img.png" />
+
+  <!-- Referrer Policy -->
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
 
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -33,14 +48,43 @@
     "url": "https://moazzam35.github.io/portfolio/",
     "sameAs": [
       "https://github.com/moazzam35",
-      "https://www.linkedin.com/in/YOUR_LINKEDIN_USERNAME"
+      "https://www.linkedin.com/in/moazzam-pasha-9619783a9/"
     ],
     "jobTitle": "Full Stack Developer",
-    "description": "Moazzam's official portfolio — projects, skills, and work experience."
+    "description": "Full-stack developer in Pakistan. I build web apps with React, Next.js, Node, and MongoDB: dashboards, storefronts, and booking flows."
   }
   </script>
-  <script type="module" crossorigin src="/portfolio/assets/index-BIwJS-Pi.js"></script>
-  <link rel="stylesheet" crossorigin href="/portfolio/assets/index-BkJpO2dl.css">
+
+  <!--
+    Content Security Policy (GitHub Pages cannot set response headers, so we
+    use a meta tag as a best-effort defence-in-depth measure).
+
+    NOTES:
+    - 'unsafe-inline' and 'unsafe-eval' on script-src are required by Vite's
+      production bundle (inline styles) and cannot be removed without a custom
+      Vite build plugin adding nonces. The meta CSP still blocks injected
+      third-party scripts from unknown origins.
+    - connect-src includes https: to allow the backend once deployed.
+      VITE_API_URL is baked into the bundle at build time, so we cannot
+      restrict to a specific domain in a static meta CSP.
+    - https://api.web3forms.com is required for the contact form.
+    - frame-src 'none' and frame-ancestors 'none' block all embedding (clickjacking).
+  -->
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self';
+    script-src 'self' 'unsafe-inline' 'unsafe-eval';
+    style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+    font-src 'self' https://fonts.gstatic.com;
+    img-src 'self' data: https:;
+    connect-src 'self' https: http://localhost:3000 http://localhost:5173 http://127.0.0.1:3000;
+    frame-src 'none';
+    frame-ancestors 'none';
+    base-uri 'self';
+    form-action 'self' https://api.web3forms.com;
+    object-src 'none';
+  ">
+  <script type="module" crossorigin src="/portfolio/assets/main-bKRgayri.js"></script>
+  <link rel="stylesheet" crossorigin href="/portfolio/assets/main-BRXrPzoU.css">
 </head>
 
 <body>

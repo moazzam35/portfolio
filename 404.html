@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Moazzam | Portfolio</title>
+    <script>
+      /*
+        GitHub Pages SPA fallback.
+        Any unknown path (e.g. /portfolio/reviews) lands here with the
+        original path moved into the query string (?/reviews). We forward
+        it to index.html so the app can boot and restore that route.
+      */
+      (function () {
+        var l = window.location;
+        l.replace(
+          l.protocol + "//" + l.hostname + (l.port ? ":" + l.port : "") +
+            l.pathname.split("/").slice(0, -1).join("/") + "/index.html?" +
+            l.pathname.slice(1) + l.search
+        );
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>
