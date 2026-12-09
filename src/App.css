@@ -1,0 +1,12 @@
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--swarm-bg, var(--ds-bg, #080a0d));
+  color: var(--ds-text-body, #a0aab8);
+  transition: background-color 1100ms cubic-bezier(0.16, 1, 0.3, 1);
+  overflow-x: hidden;
+}

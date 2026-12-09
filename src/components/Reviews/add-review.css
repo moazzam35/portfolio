@@ -1,0 +1,310 @@
+/* ================================================================
+   ADD REVIEW MODAL — GRAPHITE × RACING BLUE
+   Tokens: racing blue accent, graphite glass, 24px radius, DM Mono
+   ================================================================ */
+
+.arv-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: arv-fade 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes arv-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.arv-modal {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: rgba(13, 17, 23, 0.94);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid var(--ds-glass-border, rgba(255, 255, 255, 0.1));
+  border-radius: 24px;
+  padding: 32px;
+  animation: arv-rise 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+  color: var(--ds-text-primary, #f0f3f8);
+}
+
+@keyframes arv-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.arv-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  color: var(--ds-text-secondary, #7d8999);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.arv-close:hover {
+  color: var(--ds-text-primary, #f0f3f8);
+  border-color: var(--ds-border-hover, rgba(100, 181, 246, 0.35));
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.arv-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--rv-mono, "DM Mono", monospace);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--ds-blue-light, #64b5f6);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 3px 10px;
+  background: rgba(23, 105, 255, 0.1);
+  border: 1px solid rgba(23, 105, 255, 0.28);
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.arv-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--ds-text-primary, #f0f3f8);
+  letter-spacing: -0.02em;
+  margin: 0 0 6px;
+  line-height: 1.2;
+}
+
+.arv-accent {
+  color: var(--ds-text-highlight, #3984ff);
+}
+
+.arv-sub {
+  font-size: 0.88rem;
+  color: var(--ds-text-secondary, #7d8999);
+  margin: 0 0 24px;
+  line-height: 1.5;
+}
+
+.arv-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.arv-field {
+  margin-bottom: 20px;
+}
+
+.arv-field-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.arv-field label {
+  display: block;
+  font-family: var(--rv-mono, "DM Mono", monospace);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--ds-text-body, #a0aab8);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.arv-char-count {
+  font-family: var(--rv-mono, "DM Mono", monospace);
+  font-size: 0.72rem;
+  color: var(--ds-text-muted, #596575);
+}
+
+.arv-req {
+  color: var(--ds-blue-light, #64b5f6);
+}
+
+.arv-field input,
+.arv-field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  color: var(--ds-text-primary, #f0f3f8);
+  font-size: 0.95rem;
+  font-family: inherit;
+  font-weight: 400;
+  outline: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.arv-field input:focus,
+.arv-field textarea:focus {
+  border-color: var(--ds-border-active, rgba(23, 105, 255, 0.55));
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 0 0 3px rgba(23, 105, 255, 0.18);
+}
+
+.arv-field input::placeholder,
+.arv-field textarea::placeholder {
+  color: rgba(160, 170, 184, 0.45);
+}
+
+.arv-err {
+  display: block;
+  font-family: var(--rv-mono, "DM Mono", monospace);
+  color: #ff6b6b;
+  font-size: 0.75rem;
+  margin-top: 6px;
+}
+
+/* ── Star Picker (32px hit targets, hover preview) ── */
+.arv-stars {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.arv-star-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 0;
+  cursor: pointer;
+  color: rgba(255, 255, 255, 0.14);
+  transition: all 0.15s ease;
+}
+
+.arv-star-btn:hover,
+.arv-star-btn:focus-visible {
+  color: var(--ds-star, #f5c451);
+  background: rgba(245, 196, 81, 0.12);
+  border-color: rgba(245, 196, 81, 0.35);
+  outline: none;
+}
+
+.arv-star-btn.filled {
+  color: var(--ds-star, #f5c451);
+}
+
+.arv-star-btn svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+
+.arv-star-btn:not(.filled) svg {
+  fill: none;
+  stroke: currentColor;
+}
+
+/* ── Submit button ── */
+.arv-submit {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 20px;
+  background: var(--ds-blue, #1769ff);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 250ms ease;
+  margin-top: 10px;
+  min-height: 48px;
+}
+
+.arv-submit:hover:not(:disabled) {
+  background: var(--ds-blue-hover, #3984ff);
+  transform: translateY(-2px);
+}
+
+.arv-submit:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+.arv-submit:focus-visible {
+  outline: 3px solid var(--ds-blue-light, #64b5f6);
+  outline-offset: 2px;
+}
+
+/* ── Alert notice ── */
+.arv-alert {
+  padding: 12px 16px;
+  background: rgba(255, 85, 85, 0.1);
+  border: 1px solid rgba(255, 85, 85, 0.3);
+  border-radius: 12px;
+  color: #ff6b6b;
+  font-size: 0.85rem;
+  margin-bottom: 20px;
+}
+
+.arv-spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: arv-spin 0.6s linear infinite;
+}
+
+@keyframes arv-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 520px) {
+  .arv-modal {
+    padding: 24px 20px;
+    border-radius: 20px;
+  }
+  .arv-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

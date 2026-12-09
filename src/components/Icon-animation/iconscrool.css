@@ -1,0 +1,136 @@
+/* ================================================================
+   ICONSCROOL — TECH STACK MARQUEE
+   ================================================================ */
+
+.tech-stack-section {
+  min-height: auto;
+  background: transparent;
+  position: relative;
+  overflow: hidden;
+  contain: layout;
+  width: 100%;
+}
+
+/* ── Header ── */
+.tech-stack-header {
+  text-align: center;
+  margin-bottom: 40px;
+  padding: 0 20px;
+}
+
+.tech-stack-header h2 {
+  font-size: 48px;
+  font-weight: 800;
+  color: var(--ds-text-heading, #e1e7ef);
+  margin-bottom: 15px;
+}
+
+.tech-stack-header p {
+  font-size: 18px;
+  color: var(--ds-text-body, #a0aab8);
+}
+
+/* ── Scroll Container ── */
+.scroll-container {
+  width: 100%;
+  overflow: hidden;
+  margin-bottom: 40px;
+  position: relative;
+}
+
+/* ── Scroll Content ── */
+.scroll-content {
+  display: flex;
+  gap: 30px;
+  width: max-content;
+}
+
+.scroll-right {
+  animation: scroll-right 30s linear infinite;
+}
+
+@keyframes scroll-right {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.scroll-left {
+  animation: scroll-left 30s linear infinite;
+}
+
+@keyframes scroll-left {
+  0%   { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+.scroll-content:hover {
+  animation-play-state: paused;
+}
+
+/* Swarm Construction Lock: freezes all moving rows at their exact current position */
+.tech-stack-section--paused .scroll-content,
+.scroll-content--paused {
+  animation-play-state: paused !important;
+}
+
+/* ── Tech Card ── */
+.tech-card {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  padding: 20px;
+  background: transparent;
+  border: 1px solid var(--ds-border, #35302a);
+  border-radius: 4px;
+  transition: border-color 150ms ease;
+  cursor: pointer;
+  min-width: 140px;
+}
+
+.tech-card:hover {
+  background: var(--ds-surface, #211d18);
+  border-color: var(--ds-border-hover, #5d5043);
+}
+
+.tech-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  font-weight: 700;
+}
+
+.tech-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ds-text-primary, #f0f3f8);
+  margin: 0;
+  text-align: center;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .tech-stack-header h2 { font-size: 36px; }
+  .tech-stack-header p  { font-size: 16px; }
+  .tech-card { min-width: 120px; padding: 15px; }
+  .tech-icon { width: 70px; height: 70px; font-size: 30px; }
+  .tech-name { font-size: 14px; }
+  .scroll-content { gap: 20px; }
+}
+
+@media (max-width: 580px) {
+  .tech-stack-section { padding: 40px 0; }
+  .tech-stack-header { margin-bottom: 30px; }
+  .tech-stack-header h2 { font-size: 24px; }
+  .tech-card { min-width: 56px; padding: 10px; gap: 8px; border-radius: 12px; }
+  .tech-icon { width: 36px; height: 36px; font-size: 18px; border-radius: 10px; }
+  .tech-name { font-size: 10px; }
+  .scroll-content { gap: 10px; }
+  .scroll-container::before,
+  .scroll-container::after { width: 50px; }
+}

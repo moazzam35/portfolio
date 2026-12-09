@@ -1,0 +1,231 @@
+/* ================================================================
+   HERO BACKGROUND TYPOGRAPHY — BOLD ONE-LINE MOAZZAM + CURSOR SPOTLIGHT
+   ================================================================ */
+
+.hero-bg-typography-container {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-bg-cursor-aura {
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  pointer-events: none;
+  display: none;
+  top: 0;
+  left: 0;
+  z-index: 0;
+}
+
+.hero-bg-swarm-block {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* ================================================================
+   HERO PORTRAIT — transparent PNG in front of the background wordmark
+   ================================================================ */
+
+/* Sits between the wordmark (z-index 0/1) and the headline copy (z-10).
+   The layer covers the section but never intercepts input, so the
+   cursor swarm and mouse parallax keep working as before. */
+.hero-portrait-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+}
+
+/* The source PNG is a 941×941 square cut-out. It used to be boxed into a
+   16:9 frame, which letterboxed the figure to ~56% of the box width and made
+   it look small — especially on phones. The box is now square and sized by
+   the limiting viewport edge, so the figure fills the width on phones, the
+   height on wide screens, and never upscales past the native 941px. */
+.hero-portrait {
+  --portrait-size: min(100vw, calc(100vh - 96px), 941px);
+  --portrait-size: min(100vw, calc(100svh - 96px), 941px);
+  width: var(--portrait-size);
+  height: var(--portrait-size);
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  object-position: center bottom;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  will-change: opacity;
+  /* The torso is cut off at the image's bottom edge; fade it into the page so
+     the straight cut never shows now that the figure sits on the fold. */
+  -webkit-mask-image: linear-gradient(to top, transparent 0, #000 7%);
+  mask-image: linear-gradient(to top, transparent 0, #000 7%);
+}
+
+/* Short landscape phones: keep the figure inside the visible band instead of
+   letting the fixed header eat into it. */
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero-portrait {
+    --portrait-size: min(58vw, calc(90svh - 72px));
+  }
+}
+
+/* Portrait phones: size the square portrait from the available height instead
+   of the viewport width, so it fills most of the screen instead of leaving a
+   large empty band above the figure. The reserve leaves breathing room below
+   the fixed header; the sides crop around the centered subject. */
+@media (max-width: 640px) and (orientation: portrait) {
+  .hero-portrait {
+    --portrait-size: min(calc(100vh - 230px), 941px);
+    --portrait-size: min(calc(100svh - 230px), 941px);
+    max-width: none;
+  }
+}
+
+.hero-portrait.is-ready {
+  opacity: 1;
+}
+
+/* The preloader already decoded this image before the hero was revealed, so
+   the common path paints it on the first frame instead of fading from 0. */
+.hero-portrait.is-instant {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-portrait {
+    transition: none;
+  }
+}
+
+.hero-bg-typography {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  --hero-scale-y: 1.5;
+  --mx: 50%;
+  --my: 50%;
+  --spot-size: clamp(120px, 16vw, 280px);
+  transform: translate(-50%, -50%) scaleY(var(--hero-scale-y, 1.5));
+  transform-origin: center center;
+  display: inline-block;
+  font-family: var(--font-display, Georgia, serif);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+  line-height: 0.92;
+  white-space: nowrap;
+  text-align: center;
+  width: max-content;
+  font-size: var(--hero-name-size, clamp(2.6rem, 14vw, 17.5rem));
+
+  /* Flat ink wordmark; the portrait and headline sit in front of it. */
+  background: none;
+  color: #2d2720;
+
+  opacity: 1;
+  filter: blur(0px);
+  will-change: transform, filter, opacity;
+}
+
+.hero-bg-typography-inner {
+  display: inline-block;
+}
+
+/* A second copy of the wordmark, masked to a soft pool of light that follows
+   the pointer. No coloured gradient is drawn — only light over ink. The
+   --mx / --my values are smoothed in hero-section.jsx. */
+.hero-bg-typography-lit {
+  position: absolute;
+  inset: 0;
+  display: block;
+  color: #e8decd;
+  -webkit-text-fill-color: #e8decd;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(
+    ellipse calc(var(--spot-size, 240px) * 1.35) var(--spot-size, 240px)
+      at var(--mx, 50%) var(--my, 50%),
+    #000 0%,
+    rgba(0, 0, 0, 0.9) 38%,
+    transparent 74%
+  );
+  mask-image: radial-gradient(
+    ellipse calc(var(--spot-size, 240px) * 1.35) var(--spot-size, 240px)
+      at var(--mx, 50%) var(--my, 50%),
+    #000 0%,
+    rgba(0, 0, 0, 0.9) 38%,
+    transparent 74%
+  );
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+
+/* ================================================================
+   WORDMARK LETTERS — staggered reveal, pointer magnet, idle wave
+   ================================================================ */
+
+.hero-letter {
+  display: inline-block;
+  transform: translate3d(var(--lx, 0px), var(--ly, 0px), 0) scale(var(--ls, 1));
+  transform-origin: 50% 68%;
+  will-change: transform;
+}
+
+/* Terminal-style caret sitting on the baseline after the name. It inherits
+   currentColor, so the lit copy only shows it inside the spotlight. */
+.hero-bg-caret {
+  position: absolute;
+  right: -0.12em;
+  bottom: 0.1em;
+  width: 0.055em;
+  height: 0.66em;
+  background: currentColor;
+  animation: hero-caret-blink 1.15s steps(1, end) infinite;
+  pointer-events: none;
+}
+
+@keyframes hero-caret-blink {
+  0%,
+  55% {
+    opacity: 1;
+  }
+  56%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-letter {
+    transform: none;
+    will-change: auto;
+  }
+
+  .hero-bg-caret {
+    animation: none;
+    opacity: 1;
+  }
+}

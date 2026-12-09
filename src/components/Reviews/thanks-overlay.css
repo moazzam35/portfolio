@@ -1,0 +1,102 @@
+/* ================================================================
+   THANKS OVERLAY — fullscreen celebration after review submit.
+   Fills the whole viewport with a dark wash + glass panel, shows a
+   punchline for ~3 seconds, then auto-fades out.
+   ================================================================ */
+
+.thx-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(4, 4, 4, 0.92);
+  backdrop-filter: blur(10px);
+  animation: thx-in 0.35s ease;
+  transition: opacity 0.45s ease;
+}
+
+.thx-overlay--leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes thx-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.thx-inner {
+  text-align: center;
+  padding: 32px;
+  max-width: 560px;
+  width: 100%;
+}
+
+/* Big glowing check badge */
+.thx-badge {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(23, 105, 255, 0.14);
+  border: 2px solid var(--ds-blue, #1769ff);
+  border-radius: 50%;
+  color: var(--ds-blue-light, #64b5f6);
+}
+
+.thx-title {
+  margin: 0 0 12px;
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 800;
+  color: var(--ds-text-primary, #f0f3f8);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.thx-accent {
+  color: var(--ds-text-highlight, #3984ff);
+}
+
+.thx-punchline {
+  margin: 0 0 26px;
+  font-size: clamp(1rem, 2.6vw, 1.25rem);
+  color: var(--ds-text-body, #a0aab8);
+  font-weight: 300;
+  line-height: 1.55;
+}
+
+/* Pop-in star row */
+.thx-stars {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.thx-star {
+  color: var(--ds-star, #f5c451);
+  fill: var(--ds-star, #f5c451);
+  animation: thx-twinkle 1.6s ease-in-out infinite;
+}
+
+@keyframes thx-twinkle {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.14); }
+}
+
+.thx-note {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ds-text-muted, #596575);
+  font-family: "DM Mono", "SF Mono", Consolas, monospace;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thx-star { animation: none; }
+}

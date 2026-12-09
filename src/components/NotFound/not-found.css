@@ -1,0 +1,134 @@
+/* ================================================================
+   404 PAGE — matches the portfolio's terminal/mono aesthetic
+   ================================================================ */
+
+.nf-section {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--ds-bg, #080a0d);
+  color: var(--ds-text-primary, #f0f3f8);
+  font-family: "Outfit", "-apple-system", BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.nf-inner {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 24px;
+  max-width: 540px;
+  width: 100%;
+}
+
+.nf-code {
+  margin: 0;
+  font-size: clamp(5rem, 16vw, 9rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--ds-text-primary, #f0f3f8);
+}
+
+.nf-code-accent {
+  color: var(--ds-text-highlight, #3984ff);
+}
+
+.nf-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 14px;
+  padding: 6px 14px;
+  border: 1px solid var(--ds-border, rgba(255, 255, 255, 0.09));
+  border-radius: 999px;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ds-text-secondary, #7d8999);
+  font-family: "DM Mono", "SF Mono", Consolas, monospace;
+}
+
+.nf-heading {
+  margin: 18px 0 10px;
+  font-size: clamp(1.4rem, 4.5vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.nf-accent {
+  color: var(--ds-text-highlight, #3984ff);
+}
+
+.nf-sub {
+  margin: 0 0 30px;
+  color: var(--ds-text-body, #a0aab8);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.nf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+}
+
+.nf-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
+}
+
+.nf-btn:hover {
+  transform: translateY(-2px);
+}
+
+.nf-btn-primary {
+  background: var(--ds-blue, #1769ff);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.nf-btn-primary:hover {
+  background: var(--ds-blue-hover, #3984ff);
+}
+
+.nf-btn-outline {
+  border: 1px solid var(--ds-border, rgba(255, 255, 255, 0.09));
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--ds-text-heading, #e1e7ef);
+}
+
+.nf-btn-outline:hover {
+  border-color: var(--ds-border-hover, rgba(100, 181, 246, 0.35));
+  color: var(--ds-text-primary, #f0f3f8);
+}
+
+.nf-footer {
+  margin-top: 56px;
+  font-size: 12px;
+  color: var(--ds-text-muted, #596575);
+  font-family: "DM Mono", "SF Mono", Consolas, monospace;
+  letter-spacing: 0.1em;
+}
+
+@media (max-width: 480px) {
+  .nf-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .nf-btn {
+    justify-content: center;
+  }
+}

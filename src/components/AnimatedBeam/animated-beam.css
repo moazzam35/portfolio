@@ -1,0 +1,221 @@
+/* ================================================================
+   ANIMATED BEAM
+   ================================================================ */
+
+.animated-beam-wrapper {
+  width: 100%;
+  background: transparent;
+  position: relative;
+  overflow: hidden;
+}
+
+.animated-beam-section {
+  max-width: 1000px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Header ── */
+.beam-header {
+  text-align: center;
+  margin-bottom: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.beam-header .split-text {
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  font-weight: 700;
+  color: var(--ds-text-heading, #f5efe4);
+  margin-bottom: 16px;
+  letter-spacing: -0.02em;
+}
+
+.beam-header p {
+  font-size: clamp(1.1rem, 2vw, 1.25rem);
+  color: #A1A1AA;
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* ── Beam Container ── */
+.beam-container {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  padding: 36px 30px;
+  background: transparent;
+  border-radius: 6px;
+  border: 1px solid var(--ds-border, #35302a);
+  min-height: auto;
+}
+
+/* ── Beam Grid — ALWAYS ROW ── */
+.beam-grid {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1000px;
+  gap: 80px;
+  position: relative;
+  z-index: 10;
+}
+
+.beam-column {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.beam-column-center {
+  flex: 0 0 auto;
+}
+
+.beam-column-tech {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ── Circle Variants ── */
+.circle-figma {
+  width: 4rem;
+  height: 4rem;
+  background-color: #fff;
+  border: 0;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.circle-person {
+  width: 5rem;
+  height: 5rem;
+  background-color: #fff;
+  border: 0;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.circle-tech {
+  width: 3.9rem;
+  height: 3.9rem;
+  background: #f2ede3;
+  border: 1px solid var(--ds-border, #35302a);
+  transition: border-color 150ms ease;
+}
+
+.circle-figma,
+.circle-tech {
+  padding: 0;
+}
+
+.circle-figma img,
+.circle-tech img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.circle-person img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  background-color: #fff;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .beam-grid {
+    max-width: 800px;
+    gap: 60px;
+  }
+  .circle-person {
+    width: 4.5rem;
+    height: 4.5rem;
+  }
+  .circle-figma {
+    width: 3.75rem;
+    height: 3.75rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .animated-beam-wrapper {
+    padding: 48px 16px;
+  }
+  .beam-header {
+    margin-bottom: 32px;
+  }
+  .beam-container {
+    padding: 28px 16px;
+    border-radius: 20px;
+    min-height: auto;
+  }
+  .beam-grid {
+    gap: 24px;
+    max-width: 100%;
+  }
+  .beam-column-tech {
+    gap: 10px;
+  }
+  .circle-person {
+    width: 4rem;
+    height: 4rem;
+  }
+  .circle-figma {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+  .circle-tech {
+    width: 3.2rem;
+    height: 3.2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .beam-header .split-text {
+    font-size: 1.25rem;
+  }
+  .animated-beam-wrapper {
+    padding: 36px 10px;
+  }
+  .beam-header {
+    margin-bottom: 24px;
+  }
+  .beam-header p {
+    font-size: 0.9rem;
+  }
+  .beam-container {
+    padding: 20px 10px;
+    border-radius: 16px;
+    min-height: auto;
+  }
+  .beam-grid {
+    gap: 14px;
+  }
+  .beam-column-tech {
+    gap: 7px;
+  }
+  .circle-person {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+  .circle-figma {
+    width: 3rem;
+    height: 3rem;
+  }
+  .circle-tech {
+    width: 2.8rem;
+    height: 2.8rem;
+  }
+}

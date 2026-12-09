@@ -1,0 +1,581 @@
+/* ============================================================
+   agent-swarm.css — Signature AI Design Team multiplayer build styles
+   ============================================================ */
+
+:root {
+  --swarm-speed: 1;
+}
+
+/* Atmospheric section backdrop transition */
+.swarm-backdrop-transition {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -2;
+  transition: background-color 1100ms cubic-bezier(0.16, 1, 0.3, 1),
+              background-image 1100ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: background-color, background-image;
+}
+
+/* Section container — never hidden, never opacity-animated by the swarm */
+.swarm-section {
+  position: relative;
+  width: 100%;
+}
+
+/* Shell Sweep Overlay - Pen-tool borders */
+.swarm-section-sweep {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: inherit;
+  overflow: hidden;
+  animation: swarmSweepFadeOut 1300ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes swarmSweepFadeOut {
+  0% { opacity: 1; }
+  72% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.swarm-section-edge {
+  position: absolute;
+  background-color: var(--swarm-accent, #b9562a);
+  pointer-events: none;
+  border-radius: 999px;
+  box-shadow: 0 0 9px rgba(185, 86, 42, 0.4), 0 0 2px rgba(240, 233, 220, 0.45);
+}
+
+.swarm-section-edge--top {
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: penDrawX 0.22s cubic-bezier(0.16, 1, 0.3, 1) 0s forwards;
+}
+
+.swarm-section-edge--right {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 1.5px;
+  transform-origin: center top;
+  transform: scaleY(0);
+  animation: penDrawY 0.22s cubic-bezier(0.16, 1, 0.3, 1) 0.22s forwards;
+}
+
+.swarm-section-edge--bottom {
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  transform-origin: right center;
+  transform: scaleX(0);
+  animation: penDrawX 0.22s cubic-bezier(0.16, 1, 0.3, 1) 0.44s forwards;
+}
+
+.swarm-section-edge--left {
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 1.5px;
+  transform-origin: center bottom;
+  transform: scaleY(0);
+  animation: penDrawY 0.22s cubic-bezier(0.16, 1, 0.3, 1) 0.66s forwards;
+}
+
+@keyframes penDrawX {
+  0% { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
+
+@keyframes penDrawY {
+  0% { transform: scaleY(0); }
+  100% { transform: scaleY(1); }
+}
+
+/* Root overlay container */
+.swarm-overlay-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 9990;
+  contain: layout style;
+  transition: opacity 220ms ease;
+}
+
+.swarm-overlay-layer--dismissed {
+  opacity: 0;
+}
+
+/* ── Individual Agent Cursor ── */
+.swarm-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  user-select: none;
+  z-index: 9995;
+  will-change: transform, opacity;
+  transform-origin: 3px 2px;
+}
+
+.swarm-cursor-svg {
+  display: block;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.42));
+}
+
+/* Small rounded name-label pill attached to cursor lower-right */
+.swarm-cursor-label {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  color: #ffffff;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.38);
+  white-space: nowrap;
+  pointer-events: none;
+  transform-origin: top left;
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.2s ease;
+}
+
+.swarm-cursor-label--idle {
+  opacity: 0.9;
+  transform: scale(0.95);
+  pointer-events: none;
+}
+
+.swarm-cursor-label--busy {
+  opacity: 1;
+  transform: scale(1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+
+/* ── Marquee Selection Rectangle & Dragging Box ── */
+.swarm-selection-box {
+  position: absolute;
+  border: 1px solid rgba(185, 86, 42, 0.82);
+  background: linear-gradient(
+    180deg,
+    rgba(224, 160, 108, 0.12),
+    rgba(185, 86, 42, 0.045)
+  );
+  border-radius: 6px;
+  pointer-events: none;
+  box-sizing: border-box;
+  z-index: 9980;
+  will-change: width, height, left, top;
+  box-shadow:
+    0 0 0 1px rgba(224, 160, 108, 0.06) inset,
+    0 0 18px rgba(185, 86, 42, 0.14);
+  transition: opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+              border-radius 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.4s ease;
+}
+
+.swarm-selection-box--fading {
+  opacity: 0;
+}
+
+/* Dragging state with origin crosshairs */
+.swarm-selection-box--dragging {
+  border-color: rgba(224, 160, 108, 0.95);
+  background: rgba(224, 160, 108, 0.1);
+  box-shadow:
+    0 0 0 1px rgba(224, 160, 108, 0.28),
+    0 0 22px rgba(224, 160, 108, 0.22);
+}
+
+/* Origin Crosshair */
+.swarm-selection-crosshair {
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.swarm-selection-crosshair .crosshair-h {
+  position: absolute;
+  top: 5px;
+  left: 0;
+  width: 12px;
+  height: 1.5px;
+  background: #e0a06c;
+}
+
+.swarm-selection-crosshair .crosshair-v {
+  position: absolute;
+  top: 0;
+  left: 5px;
+  width: 1.5px;
+  height: 12px;
+  background: #e0a06c;
+}
+
+/* Live Size Badge near bottom-right corner while dragging */
+.swarm-selection-size-badge {
+  position: absolute;
+  right: -6px;
+  bottom: -22px;
+  display: inline-flex;
+  align-items: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 2px 6px;
+  background: rgba(15, 23, 42, 0.92);
+  color: #e0a06c;
+  border: 1px solid rgba(224, 160, 108, 0.45);
+  border-radius: 4px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  opacity: 1;
+  transition: opacity 0.2s ease;
+}
+
+.swarm-selection-box--settled .swarm-selection-size-badge,
+.swarm-selection-box--settled .swarm-selection-crosshair,
+.swarm-selection-box--fading .swarm-selection-size-badge,
+.swarm-selection-box--fading .swarm-selection-crosshair {
+  display: none !important;
+  opacity: 0 !important;
+}
+
+.swarm-selection-box--template {
+  border-style: dashed !important;
+  border-color: rgba(217, 164, 65, 0.92) !important;
+  background-color: rgba(217, 164, 65, 0.1) !important;
+}
+
+/* Copy/paste in transit: glowing duplicate ghost frame being carried */
+.swarm-selection-box--cloning {
+  border-style: dashed !important;
+  border-color: #d9a441 !important;
+  background-color: rgba(217, 164, 65, 0.18) !important;
+  box-shadow: 0 0 16px rgba(217, 164, 65, 0.35);
+  z-index: 9988;
+}
+
+.swarm-selection-box--cloning::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border: 1.5px dashed rgba(217, 164, 65, 0.45);
+  border-radius: inherit;
+  pointer-events: none;
+  animation: swarmClonePulse 900ms ease-in-out infinite;
+}
+
+@keyframes swarmClonePulse {
+  0%, 100% { opacity: 0.2; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.015); }
+}
+
+/* Template badge attached to frame */
+.swarm-selection-badge {
+  position: absolute;
+  top: -19px;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(217, 164, 65, 0.95);
+  color: #080812;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+  white-space: nowrap;
+  user-select: none;
+  animation: swarmBadgePop 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes swarmBadgePop {
+  0% { transform: scale(0.65); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Live text-writing frame: expands smoothly with text bounds */
+.swarm-selection-box--writing {
+  border: 1.5px solid rgba(224, 160, 108, 0.85) !important;
+  background-color: rgba(224, 160, 108, 0.08) !important;
+  border-radius: 3px;
+  box-shadow: 0 0 12px rgba(224, 160, 108, 0.22);
+  transition: width 0.06s ease-out, height 0.08s ease-out, left 0.06s ease-out, top 0.06s ease-out;
+}
+
+/* Settled: Box fills in with its real background with subtle fade */
+.swarm-selection-box--settled {
+  background-color: rgba(185, 86, 42, 0.04);
+  border-color: rgba(185, 86, 42, 0.45);
+}
+
+.swarm-selection-box--settled .swarm-selection-handle {
+  opacity: 0.5;
+}
+
+/* 4 White square corner handles */
+.swarm-selection-handle {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background-color: #ffffff;
+  border: 1px solid rgba(185, 86, 42, 0.9);
+  border-radius: 1px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.swarm-selection-handle--tl {
+  top: -3px;
+  left: -3px;
+}
+
+.swarm-selection-handle--tr {
+  top: -3px;
+  right: -3px;
+}
+
+.swarm-selection-handle--bl {
+  bottom: -3px;
+  left: -3px;
+}
+
+.swarm-selection-handle--br {
+  bottom: -3px;
+  right: -3px;
+}
+
+/* ── Ruler Guide Lines ── */
+.swarm-guide-line {
+  position: absolute;
+  pointer-events: none;
+  z-index: 9975;
+  will-change: transform, opacity;
+}
+
+.swarm-guide-line--h {
+  left: 0;
+  width: 100%;
+  height: 1px;
+  border-top: 1px dashed;
+  box-shadow: 0 0 6px currentColor;
+  transform-origin: left center;
+  animation: guideLineInH 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.swarm-guide-line--v {
+  top: 0;
+  height: 100%;
+  width: 1px;
+  border-left: 1px dashed;
+  box-shadow: 0 0 6px currentColor;
+  transform-origin: center top;
+  animation: guideLineInV 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes guideLineInH {
+  0% { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
+
+@keyframes guideLineInV {
+  0% { transform: scaleY(0); }
+  100% { transform: scaleY(1); }
+}
+
+.swarm-guide-line--fading {
+  opacity: 0;
+  transition: opacity 420ms ease;
+}
+
+.swarm-guide-badge {
+  position: absolute;
+  top: 3px;
+  left: 14px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 9px;
+  font-weight: 700;
+  color: #080812;
+  padding: 1px 5px;
+  border-radius: 3px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* Text wrapper: zero layout shift + SEO */
+.swarm-text-wrapper {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+}
+
+.swarm-text-ghost {
+  visibility: hidden;
+  user-select: none;
+  pointer-events: none;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+/*
+ * Reveal styles are scoped to the wrappers the revealing block actually owns
+ * (SwarmBlock marks them `.swarm-text-revealed`). A descendant selector here
+ * would leak into nested blocks: e.g. the footer banner finishing first hid the
+ * typing layer and caret of the heading/sub/email blocks inside it and showed
+ * their text fully written, so those blocks never appeared to be typed.
+ */
+.swarm-text-revealed .swarm-text-ghost {
+  visibility: visible;
+  user-select: auto;
+  pointer-events: auto;
+}
+
+.swarm-text-visible {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  white-space: pre-wrap;
+  word-break: break-word;
+  pointer-events: none;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+.swarm-text-revealed .swarm-text-visible {
+  display: none !important;
+}
+
+/* Writing caret: a 2px bar positioned from the real Range rect */
+.swarm-caret {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: none;
+  width: 2px;
+  height: 1em;
+  font-size: 0;
+  color: transparent;
+  user-select: none;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #f2d6b8, #e0a06c);
+  box-shadow: 0 0 8px rgba(224, 160, 108, 0.7), 0 0 2px rgba(255, 255, 255, 0.5);
+  animation: swarmBlink 0.7s infinite ease-in-out;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.swarm-text-revealed .swarm-caret {
+  display: none !important;
+}
+
+.swarm-block {
+  min-width: 0;
+}
+
+@keyframes swarmBlink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .swarm-overlay-layer {
+    display: none !important;
+  }
+}
+
+/* Navbar swarm integration */
+.swarm-section.hd {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+
+.hd .swarm-block-nav {
+  display: inline-flex;
+  align-items: center;
+}
+
+.hd .swarm-block-nav-cta {
+  margin-left: 20px;
+}
+
+.hd .swarm-block-nav-cta .hd-cta {
+  margin-left: 0;
+}
+
+.hd .swarm-block-nav-ham {
+  margin-left: auto;
+  display: flex;
+}
+
+.hd .swarm-block-nav-ham .hd-ham {
+  margin-left: 0;
+}
+
+/* ── Build-phase animation gate ──
+   While the design team is constructing any block, every non-swarm animation,
+   transition, loop and hover effect inside the page is held in place. The swarm
+   overlay lives outside .swarm-section, so cursor motion is untouched, and the
+   few in-section pieces that belong to the build itself are re-enabled below.
+   When the phase ends the class is removed and everything resumes exactly where
+   it left off. */
+.swarm-building .swarm-section,
+.swarm-building .swarm-section * {
+  animation-play-state: paused !important;
+  transition-duration: 0.001ms !important;
+}
+
+.swarm-building .swarm-section .swarm-block {
+  transition-duration: 320ms !important;
+}
+
+.swarm-building .swarm-section .swarm-caret,
+.swarm-building .swarm-section .swarm-section-sweep,
+.swarm-building .swarm-section .swarm-section-edge {
+  animation-play-state: running !important;
+}
